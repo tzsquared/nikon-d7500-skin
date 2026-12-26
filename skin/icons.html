@@ -1,0 +1,11 @@
+<meta charset=utf-8><style>*{margin:0}body{background:transparent;width:464px}.t{position:absolute;width:58px;height:56px}.t i{position:absolute;left:4px;top:1px;width:54px;height:54px}.t svg{position:absolute;left:15px;top:12px;fill:none;stroke-width:1.6;stroke-linejoin:miter}.t b{position:absolute;left:3px;width:55px;top:36px;text-align:center;font:700 13px/15px "Helvetica Neue";letter-spacing:-.2px}</style><script>
+const P=[['Rivedi','<path d="M2 4h20v16H2z"/><path d="M9.500 8v8l6-4z" fill="currentColor"/>'],
+['Foto','<path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/>'],
+['Video','<path d="M2 6h13v12H2z"/><path d="M15 11l7-4v10l-7-4z" fill="currentColor"/>'],
+['Custom','<path d="M3 21l1.200-5L16.500 3.500l4 4L8 19.800zM14 6l4 4"/>'],
+['Sistema','<circle cx="12" cy="12" r="3.200"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.800 2.800M16.200 16.200L19 19M19 5l-2.800 2.800M7.800 16.200L5 19" stroke-width="2.800"/><circle cx="12" cy="12" r="6.500"/>'],
+['Ritocco','<path d="M21 3L11 13"  stroke-width="3"/><path d="M10 12.500c-4-.5-4.500 3-5 5-.3 1.500-1.500 2.500-3 3 5 1.500 10.500 0 10.500-5z" fill="currentColor"/>'],
+['Mio','<path d="M12 2.500l2.900 6.300 6.800.8-5 4.700 1.300 6.800L12 17.700l-6 3.400 1.300-6.800-5-4.700 6.800-.8z"/>'],
+['Recenti','<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l4 2.500"/>']];
+const C=[['#ffd21f','#000'],['#151619','#5c666c'],['#6e5a06','#000'],['#eaeae7','#000'],['#151619','#c3ccd0']];
+C.forEach((c,r)=>P.forEach((p,i)=>document.write(`<div class=t style="left:${i*58}px;top:${r*56}px;color:${c[1]}"><i style="background:${c[0]}"></i><svg stroke="currentColor" width=32 height=32 viewBox="0 0 24 24">${p[1]}</svg></div>`)))</script>
