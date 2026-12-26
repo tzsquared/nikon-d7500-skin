@@ -1,8 +1,8 @@
 # Nikon D7500 skin
 
-A minimal dark skin for the Nikon D7500 menus and shooting info screen. Same functions and same Nikon limits, different look.
+**English** | [Italiano](README.it.md)
 
-[Italiano](README.it.md)
+A minimal dark skin for the Nikon D7500 menus and shooting info screen. Same functions and same Nikon limits, different look.
 
 ![Photo menu, info screen and setup menu with the skin](images/hero.png)
 

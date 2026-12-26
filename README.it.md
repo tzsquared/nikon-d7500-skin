@@ -1,8 +1,8 @@
 # Skin per Nikon D7500
 
-Una skin scura e minimale per i menu e la schermata di scatto della Nikon D7500. Stesse funzioni e stessi limiti Nikon, aspetto diverso.
+[English](README.md) | **Italiano**
 
-[English](README.md)
+Una skin scura e minimale per i menu e la schermata di scatto della Nikon D7500. Stesse funzioni e stessi limiti Nikon, aspetto diverso.
 
 ![Menu foto, schermata di scatto e impostazioni con la skin](images/hero.png)
 
