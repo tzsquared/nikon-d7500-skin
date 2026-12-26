@@ -8,7 +8,7 @@ Offsets are positions in `b1450_112.bin` (load address `0x10020000`). Found by s
 | --- | --- |
 | Palette, 761 colours, stored A B G R (711 = transparent) | `0x869200` |
 | Images: 4132 PNG records of 20 bytes `{length, 0, 0, pointer, 0}` | `0x121f460` |
-| Texts per language: offsets, strings, style (Italian = 5) | `0xf8c03c`, `0xf8c0cc`, `0xf8c15c` |
+| Texts per language: offsets, strings, style (English = 1, Italian = 5) | `0xf8c03c`, `0xf8c0cc`, `0xf8c15c` |
 
 1-bit images are tinted with a theme colour.
 

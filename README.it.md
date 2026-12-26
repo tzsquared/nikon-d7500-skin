@@ -4,7 +4,7 @@
 
 Una skin scura e minimale per i menu e la schermata di scatto della Nikon D7500. Stesse funzioni e stessi limiti Nikon, aspetto diverso.
 
-![Menu foto, schermata di scatto e impostazioni con la skin](images/hero.png)
+![Menu foto, schermata di scatto e impostazioni con la skin](images/it/hero.png)
 
 > [!WARNING]
 > **Non è mai stata provata su una fotocamera vera.** Tutte le immagini sono render al computer, non foto. Un firmware modificato può bloccare la macchina per sempre, e non si conosce un modo per recuperare una D7500 che non si accende più. Non provarla su una macchina che ti serve.
@@ -19,13 +19,13 @@ L'ordine conta:
 2. **Ritorno all'originale.** Controllare che la 1.12 ufficiale si possa reinstallare.
 3. **La skin**, solo se i primi due passi sono riusciti.
 
-![Prova di un colore: originale a sinistra, modificato a destra](images/one-colour.png)
+![Prova di un colore: originale a sinistra, modificato a destra](images/it/one-colour.png)
 
 ## Come appare
 
-![Prima e dopo](images/before-after.png)
+![Prima e dopo](images/it/before-after.png)
 
-![I sei menu principali](images/menus.png)
+![I sei menu principali](images/it/menus.png)
 
 I render sono disegnati dai dati del firmware modificato (posizioni, colori, immagini, testi). La forma delle lettere viene da un carattere del Mac, quindi sulla macchina sarà diversa.
 
@@ -38,10 +38,10 @@ Questo repo **non contiene il firmware Nikon**. Contiene solo le differenze, che
 
 ```sh
 python3 apply.py D7500_0112.bin one-colour un-colore.bin
-python3 apply.py D7500_0112.bin skin skin.bin
+python3 apply.py D7500_0112.bin skin-it skin.bin
 ```
 
-Lo script controlla sia il file di partenza sia il risultato, e non sovrascrive mai un file.
+Per la versione inglese usa `skin-en` al posto di `skin-it`. Lo script controlla sia il file di partenza sia il risultato, e non sovrascrive mai un file.
 
 ## Cosa si sa e cosa no
 
@@ -56,7 +56,7 @@ Lo script controlla sia il file di partenza sia il risultato, e non sovrascrive 
 
 Limiti noti:
 
-- **Solo in italiano.** I nomi brevi dei menu esistono solo in italiano. Nelle altre lingue restano quelli originali, che nei riquadri piccoli possono non starci. I nomi dei modi e le etichette della schermata di scatto sono immagini in italiano.
+- **Italiano o inglese, uno per file.** Imposta la macchina sulla stessa lingua. Nelle altre lingue restano i nomi originali dei menu, che nei riquadri piccoli possono non starci, mentre i nomi dei modi e le etichette della schermata di scatto restano nella lingua del file, perché sono immagini.
 - Il selettore su/giù scorre i riquadri in ordine di lettura.
 - La schermata info dei filmati usa le stesse posizioni di quella foto e non è stata rifinita.
 - Sottomenu, "Mio menu" e riproduzione mantengono la disposizione Nikon, con alcuni colori e icone nuovi.

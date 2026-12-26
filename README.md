@@ -38,10 +38,10 @@ This repo contains **no Nikon firmware**. It contains differences that only work
 
 ```sh
 python3 apply.py D7500_0112.bin one-colour one-colour.bin
-python3 apply.py D7500_0112.bin skin skin.bin
+python3 apply.py D7500_0112.bin skin-en skin.bin
 ```
 
-The script checks both the input and the result, and never overwrites a file.
+Use `skin-it` instead of `skin-en` for the Italian version. The script checks both the input and the result, and never overwrites a file.
 
 ## What is known and what is not
 
@@ -56,18 +56,18 @@ The script checks both the input and the result, and never overwrites a file.
 
 Known limits:
 
-- **Italian only.** Short menu names exist only in Italian. In other languages the original names stay and may not fit the small tiles. Mode names and info screen labels are pictures in Italian.
+- **English or Italian, one per file.** Set the camera to the same language. In any other language the original menu names stay and may not fit the small tiles, while mode names and info screen labels stay in the language of the file, because they are pictures.
 - The up/down selector moves through the tiles in reading order.
 - The movie info screen shares positions with the photo one and was not refined.
 - Submenus, "My Menu" and playback keep Nikon's layout, with some of the new colours and icons.
 
 ## Change the skin
 
-`skin/menu.py` draws the menus and `skin/shot.py` the info screen. They need macOS (system fonts), `numpy`, `pillow`, and [open-camera-firmware](https://github.com/iampaulc/open-camera-firmware) to unpack and repack:
+`skin/menu.py` draws the menus, `skin/shot.py` the info screen, and `skin/names.en.txt` holds the short menu names. They need macOS (system fonts), `numpy`, `pillow`, and [open-camera-firmware](https://github.com/iampaulc/open-camera-firmware) to unpack and repack:
 
 ```sh
 node open-camera-firmware.mjs unpack D7500_0112.bin fw
-python3 skin/build.py fw/b1450_112.bin new-module.bin preview.html
+python3 skin/build.py fw/b1450_112.bin new-module.bin en preview.html
 mv new-module.bin fw/b1450_112.bin
 node open-camera-firmware.mjs repack fw modified.bin
 python3 skin/diff.py D7500_0112.bin modified.bin patches/my-skin.xor.gz

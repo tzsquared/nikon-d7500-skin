@@ -1,8 +1,8 @@
 """Menu a riquadri. Lavora su una copia in memoria: `new` e' il modulo modificato, `zone` le parti che puo' toccare."""
-import html, io, os, struct
+import html, io, os, struct, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from fw import BASE as B, IMG as RT, U, orig, png, text, uri
+from fw import BASE as B, IMG as RT, LANG, U, orig, png, text, uri
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 new = bytearray(orig)
@@ -23,105 +23,7 @@ SEC={ 'foto':(0x16f0710,1229,1,STD,[5,6,13,14,17,23,8,9, 10,4,16,15,22,21,3,20, 
  'sistema':(0x16ef900,650,4,'D',[5,3,28,27,24,17,0,35]+[i for i in range(36) if i not in(5,3,28,27,24,17,0,35)]),
  'rivedi':(0x16ef600,226,0,STD,[0,10,2,9,8,6,1,3, 4,5,7]),
  'ritocco':(0x16ee0e8,756,5,'D',[0,1,6,5,2,3,4,11]+[7,8,9,10]+list(range(12,20)))}
-REN=dict(x.split('=') for x in '''MENU RIPRODUZIONE=RIVEDI
-MENU DI RIPRESA FOTO=FOTO
-MENU DI RIPRESA FILMATO=VIDEO
-MENU PERSONALIZZAZIONI=CUSTOM
-MENU IMPOSTAZIONI=IMPOSTAZIONI
-MENU DI RITOCCO=RITOCCO
-Qualità dell'immagine=FORMATO
-Dimensione dell'immagine=DIMENSIONE
-D-Lighting attivo=Luce ombre
-NR su esposizioni lunghe=Pose lunghe
-Controllo distorsione auto=Distorsione
-Riprese intervallate=Intervalli
-Impostazioni sensibilità ISO=SENSIBILITÀ ISO
-Bilanciamento del bianco=BIANCO
-Imposta Picture Control=STILE COLORE
-Scegli area immagine=AREA IMMAGINE
-Controllo vignettatura=Angoli scuri
-NR su ISO elevati=Rumore ISO
-HDR (high dynamic range)=HDR
-Esposizione multipla=Multipla
-Controllo flash=FLASH
-Opzioni auto bracketing=BRACKETING
-Registrazione NEF (RAW)=OPZIONI RAW
-Spazio colore=SPAZIO COLORE
-Riduzione dello sfarfallio=Sfarfallio
-Modo comando a dist. (ML-L3)=Telecom.
-Cartella di memorizzazione=Cartella
-Gestisci Picture Control=GESTISCI STILI
-Reset menu di ripresa foto=RIPRISTINA FOTO
-Reset menu di ripresa filmato=Ripristina
-Numero di punti AF=PUNTI AF
-Focus Tracking + Lock-On=INSEGUIMENTO
-Illuminatore AF incorporato=Luce AF
-Mem. punti con orientam.=Orienta
-Selezione priorità AF-C=AF-C
-Selezione priorità AF-S=AF-S
-Attivazione AF=Attiva
-Inclusione punti AF=Accendi
-Dimens./freq. fotogrammi=RISOLUZIONE
-Qualità filmato=QUALITÀ
-Attenuazione vento=Taglia vento
-VR elettronico=Stabilizza
-Ripresa time-lapse=Time-lapse
-Tipo file filmato=Tipo file
-Sensibilità microfono=MICROFONO
-Risposta in frequenza=Voce/Ampia
-Luminosità del monitor=LUMINOSITÀ
-Lingua (Language)=LINGUA (LANGUAGE)
-Modalità aereo=Modo aereo
-Opzioni segnale acustico=Suoni
-Formatt. card di memoria=FORMATTA SCHEDA
-Versione firmware=FIRMWARE
-Cancella=CANCELLA
-Selez. per invio a smart device=INVIA AL TELEFONO
-Nascondi immagine=Nascondi
-Classificazione=Voto
-Slide show=Slide show
-Rotazione auto immagine=Ruota
-Ruota foto verticali=Verticali
-Cartella di riproduzione=CARTELLA
-Opzioni di visualizz. in riprod.=INFO SULLE FOTO
-Elaborazione NEF (RAW)=ELABORA RAW
-Rifila=RITAGLIA
-Raddrizzamento=Raddrizza
-Correzione occhi rossi=Occhi rossi
-Ridimensiona=Ridimens.
-Ritocco rapido=RITOCCO RAPIDO
-Monocromatico=BIANCO E NERO
-Ripristina impostazioni utente=Ripristina utente
-Bilanciamento colore monitor=Colore monitor
-Visualizzazione informazioni=Schermata info
-Autospegnim. visualizz. info=Autospegni info
-Foto di riferimento "Dust off"=Foto "Dust off"
-Funz. pulsante Fn telec. (WR)=Fn telecomando (WR)
-Pulisci sensore di immagine=Pulisci sensore
-Invia a smart device (automatico)=Invio automatico
-Blocco scatto con slot vuoto=Blocco senza scheda
-Ripristina tutte le impostazioni=Ripristina tutto
-Anello messa a fuoco man. AF=Anello manuale AF
-Valore increm. sens. ISO=Passi ISO
-Step EV in esposizione=Passi EV
-Comp. agevolata esposiz.=EV rapida
-Regolaz. fine esposimetro=Taratura espos.
-Area ponderata centrale=Area centrale
-Pulsante di scatto AE-L=Scatto blocca AE
-Ritardo autosp. monitor=Spegni monitor
-Tempo attesa telecom. (ML-L3)=Attesa telecom.
-Vel. scatto modo seq. CL=Velocità CL
-Otturat. a prima tend. elettr.=Tendina elettronica
-Numerazione sequenza file=Numerazione file
-Mostra reticolo mirino=Reticolo mirino
-Compens. esposizione flash=Compens. flash
-Controllo automatico \ue55a ISO=Auto \ue55a ISO
-Assegnaz. contr. personalizz.=Assegna pulsanti
-Personalizzazione ghiere=Ghiere
-Press. pulsante uso ghiera=Pulsante + ghiera
-Esposizione posticipata=Posa ritardata
-Limite scatto continuo=Limite raffica
-Sovrapposizione immagini=Sovrapponi'''.split('\n'))
+REN=dict(x.split('=') for x in open(os.path.join(HERE,f'names.{sys.argv[3]}.txt'),encoding='utf-8').read().splitlines())
 # ---- spazio immagini: icone delle schede e linee di sezione, tutte ridisegnate qui sotto
 slots={U(orig,0x86c76c+24*c+o) for c in range(8) for o in(0,4,8,12,16)}|{U(orig,0x86c72c+8*c+o) for c in range(8) for o in(0,4)}
 fr=sorted((U(orig,RT+20*i+12)-B,len(png(orig,i))) for i in slots);ext=[]
@@ -187,7 +89,7 @@ for nm,(pgo,title,cur,shape,order) in SEC.items():
         val=(x+12,y+14,x+84,y+50) if small else (x+12,y+h-56,x+84,y+h-20)
         for j,q in enumerate(((x,y,x+w,y+h),lab,val)): o=lay+16+64*j+8*r;struct.pack_into('<4H',new,o,*q);zone.append((o,o+8))
 # ---- testi e stile piccolo
-t,s0=U(orig,0xf8c03c+20)-B,U(orig,0xf8c0cc+20)-B;N=(s0-t)//4-1;E=[U(orig,t+4*i) for i in range(N+1)];out=b'';offs=[0];done=set()
+t,s0=U(orig,0xf8c03c+4*LANG)-B,U(orig,0xf8c0cc+4*LANG)-B;N=(s0-t)//4-1;E=[U(orig,t+4*i) for i in range(N+1)];out=b'';offs=[0];done=set()
 for i in range(N):
     q=orig[s0+E[i]:s0+E[i+1]].decode('utf-16le')
     if q in REN: done.add(q);q=REN[q]
@@ -195,7 +97,7 @@ for i in range(N):
 assert len(out)<=E[-1] and set(REN)==done,set(REN)-done
 new[s0:s0+E[-1]]=out+bytes(E[-1]-len(out));zone.append((t,s0+E[-1]))
 for i,v in enumerate(offs): struct.pack_into('<I',new,t+4*i,v)
-sty=U(orig,0xf8c15c+20)-B
+sty=U(orig,0xf8c15c+4*LANG)-B
 for nm,(pgo,title,*_) in SEC.items():
     n=U(orig,pgo+20)&0xffff;it_=U(orig,pgo+12)-B
     for i in [title]+[U(new,it_+28*k)&0xffff for k in range(n)]: new[sty+i]=28;zone.append((sty+i,sty+i+1))

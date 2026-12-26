@@ -63,16 +63,19 @@ def lab(d,x,y,t,c,sz=17,anchor='lm',sp=1,wt='Medium'):
     if anchor=='rm': x-=w
     for ch in t: d.text((x,y),ch,font=f,fill=c,anchor='lm');x+=d.textlength(ch,f)+sp
     return w
-TILES=[(18,158,None),(164,350,'FORMATO'),(356,480,'BIANCO'),(486,622,'RESTANO')]
+# etichette disegnate nelle immagini: tempo, diaframma, tre riquadri, poi i modi P S A M e P flessibile
+WORDS={'it':['TEMPO','DIAFRAMMA','FORMATO','BIANCO','RESTANO','PROGRAMMA AUTO','PRIORITÀ TEMPI','PRIORITÀ DIAFRAMMA','MANUALE','PROGRAMMA FLEX'],
+ 'en':['SHUTTER','APERTURE','QUALITY','WB','SHOTS','PROGRAMMED AUTO','SHUTTER PRIORITY','APERTURE PRIORITY','MANUAL','FLEXIBLE PROGRAM']}[sys.argv[3]]
+TILES=[(18,158,None),(164,350,WORDS[2]),(356,480,WORDS[3]),(486,622,WORDS[4])]
 def bg(back,tile,ink,bar):
     im=Image.new('RGB',(640,480),back);d=ImageDraw.Draw(im);d.rectangle((0,0,639,43),fill=bar);d.rectangle((0,428,639,479),fill=bar)
     for x0,x1,t in TILES:
         d.rectangle((x0,326,x1-1,423),fill=tile)
-        if t: lab(d,x0+14,348,t,ink)
-    lab(d,24,222,'TEMPO',ink);lab(d,616,222,'DIAFRAMMA',ink,anchor='rm')
+        if t: w=lab(d,x0+14,348,t,ink);assert x0+14+w<=x1,t
+    lab(d,24,222,WORDS[0],ink);lab(d,616,222,WORDS[1],ink,anchor='rm')
     q=im.quantize(16,dither=0);f=io.BytesIO();q.save(f,'PNG',optimize=True,bits=4);return f.getvalue()
 setpng(4023,bg('#040505','#0d1316','#939fa6','#040505'));setpng(4024,bg('#f1f1ee','#dcdedd','#565e63','#000000'))
-for i,t in {3398:'PROGRAMMA AUTO',3396:'PRIORITÀ TEMPI',3406:'PRIORITÀ DIAFRAMMA',3403:'MANUALE',3400:'PROGRAMMA FLEX'}.items():
+for i,t in zip((3398,3396,3406,3403,3400),WORDS[5:]):
     m=Image.new('L',(216,54),0);w=lab(ImageDraw.Draw(m),0,19,t,255,wt='Semibold');assert w<=216,(t,w);setpng(i,enc(m,'1'))
 for o,v in ((0,4024),(2,4023),(4,4024),(6,4023)): put(0x128b354+o,struct.pack('<H',v))   # anche il video usa gli stessi fondi
 new=bytes(new)

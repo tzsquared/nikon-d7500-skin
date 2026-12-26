@@ -2,7 +2,8 @@
 """Build a modified D7500 firmware from YOUR copy of Nikon's official D7500_0112.bin.
 
     python3 apply.py D7500_0112.bin one-colour out.bin
-    python3 apply.py D7500_0112.bin skin out.bin
+    python3 apply.py D7500_0112.bin skin-en out.bin
+    python3 apply.py D7500_0112.bin skin-it out.bin
 """
 import gzip
 import hashlib
@@ -12,7 +13,8 @@ import sys
 STOCK = '47e795e1164d4fcd45d53db48d618979053b57d757ec5d213e1bb211809ba0ee'
 PATCHES = {
     'one-colour': ('1-one-colour.xor.gz', '963ef092366d8b4626b9ae80c0acd9cca6387520c754fab99f6482a6e82d2d9a'),
-    'skin': ('2-skin.xor.gz', '15ff682c61bf9e14646bb1b867c4a6ba28a2c940d6528e80472fd040d89b0cf2'),
+    'skin-en': ('2-skin-en.xor.gz', 'f46df572a1b9c2ead576ca8e892840c70c4295d92849a19371b81d1f25952a96'),
+    'skin-it': ('2-skin-it.xor.gz', '15ff682c61bf9e14646bb1b867c4a6ba28a2c940d6528e80472fd040d89b0cf2'),
 }
 
 
