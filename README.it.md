@@ -4,6 +4,8 @@
 
 Una skin scura e minimale per i menu e la schermata di scatto della Nikon D7500. Stesse funzioni e stessi limiti Nikon, aspetto diverso.
 
+**[Prova i menu nel browser](https://tzsquared.github.io/nikon-d7500-skin/)** (in inglese)
+
 ![Menu foto, schermata di scatto e impostazioni con la skin](images/it/hero.png)
 
 > [!WARNING]
@@ -11,7 +13,7 @@ Una skin scura e minimale per i menu e la schermata di scatto della Nikon D7500.
 
 ## Cerco qualcuno con una D7500 di scorta
 
-La mia D7500 mi serve, quindi non posso provarla per primo. Se ne hai una che non usi più, e accetti che possa non riaccendersi, [apri una issue](../../issues) **prima** di installare qualsiasi cosa.
+La mia D7500 mi serve, quindi non posso provarla per primo. Se ne hai una che non usi più, e accetti che possa non riaccendersi, [compila la richiesta di prova](../../issues/new?template=test-request.yml) (in inglese) **prima** di installare qualsiasi cosa.
 
 L'ordine conta:
 

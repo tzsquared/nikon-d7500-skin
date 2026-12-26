@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikon D7500 skin: try the menus</title>
+<meta name="description" content="Move through a redesigned Nikon D7500 menu in your browser. A simulation: the skin has never run on a real camera.">
+<meta property="og:title" content="Nikon D7500 skin: try the menus">
+<meta property="og:description" content="A simulation in your browser. The skin has never run on a real camera.">
+<meta property="og:image" content="https://raw.githubusercontent.com/tzsquared/nikon-d7500-skin/main/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #17191b; color: #ecebe4; font: 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; padding: 32px 20px 48px; }
+.page { max-width: 900px; margin: auto; }
+h1 { font-size: 34px; line-height: 1.15; font-weight: 500; letter-spacing: -.5px; margin-bottom: 8px; text-wrap: balance; }
+p { color: #b4bdc2; max-width: 62ch; }
+a { color: #ecebe4; }
+main { display: grid; grid-template-columns: minmax(0, 640px) 176px; gap: 12px 44px; margin: 28px 0; align-items: center; }
+#screen { position: relative; aspect-ratio: 4 / 3; background: #000; cursor: pointer; touch-action: manipulation; }
+#off, #on { position: absolute; inset: 0; background: url(off.png) 0 0 / 100% auto; }
+#on { background-image: url(on.png); } #on[hidden] { display: none; }
+#status { grid-row: 2; min-height: 1.5em; color: #ecebe4; }
+.pad { display: grid; grid-template-columns: repeat(3, 56px); gap: 4px; }
+button { font: inherit; font-weight: 500; height: 56px; color: #ecebe4; background: #262a2d; border: 0; border-radius: 4px; cursor: pointer; touch-action: manipulation; }
+button:hover { background: #33393d; }
+button:active { background: #ecebe4; color: #17191b; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+[data-key=ArrowUp], [data-key=ArrowDown] { grid-column: 2; }
+[data-key=ArrowLeft] { grid-column: 1; }
+.keys { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 20px; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } .pad { justify-self: center; } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Nikon D7500 skin</h1>
+<p>Move through the new menus with the arrow keys, or tap a tile.</p>
+<main>
+  <div id="screen" tabindex="0" role="group" aria-label="Camera screen, use the arrow keys" aria-describedby="status"><div id="off"></div><div id="on"></div></div>
+  <div class="pad">
+    <button data-key="ArrowUp" aria-label="Up">▲</button>
+    <button data-key="ArrowLeft" aria-label="Left, to the menu tabs">◀</button>
+    <button data-key="Enter">OK</button>
+    <button data-key="ArrowRight" aria-label="Right, into the menu">▶</button>
+    <button data-key="ArrowDown" aria-label="Down">▼</button>
+    <div class="keys"><button data-key="menu">Menu</button><button data-key="info">Info</button></div>
+  </div>
+  <div id="status" role="status"></div>
+</main>
+<p>This is a simulation, drawn from the modified firmware data. The skin <strong>has never run on a real camera</strong>. Submenus and settings are not included.</p>
+<p style="margin-top:12px"><a href="https://github.com/tzsquared/nikon-d7500-skin">See the project on GitHub</a></p>
+<noscript><p>The demo needs JavaScript.</p></noscript>
+</div>
+<script src="screens.js"></script>
+<script>
+const $ = id => document.getElementById(id), LAST = PAGES.length  // the info screen comes after the menu pages
+const firstPage = tab => PAGES.findIndex(p => p.tab === tab)
+let page = firstPage(1), item = 0, inTabs = false, info = false
+
+function draw(note) {
+  const p = PAGES[page], [label, x0, y0, x1, y1] = p.items[item]
+  const y = (info ? LAST : page) / LAST * 100 + '%'
+  $('off').style.backgroundPositionY = $('on').style.backgroundPositionY = y
+  $('on').hidden = info || inTabs
+  $('on').style.clipPath = `inset(${y0 / 4.8}% ${100 - x1 / 6.4}% ${100 - y1 / 4.8}% ${x0 / 6.4}%)`
+  const all = PAGES.filter(q => q.tab === p.tab), before = all.slice(0, all.indexOf(p)).reduce((n, q) => n + q.items.length, 0)
+  $('status').textContent = note || (info ? 'Info screen' : inTabs ? `${p.title} tab. Press right to enter.`
+    : `${p.title}: ${label}, ${before + item + 1} of ${all.reduce((n, q) => n + q.items.length, 0)}`)
+}
+
+function openTab(tab) { page = firstPage(tab); item = 0 }
+
+function move(step) {
+  if (inTabs) return openTab((PAGES[page].tab + step + 6) % 6)
+  item += step
+  if (PAGES[page].items[item]) return
+  const same = PAGES.flatMap((p, i) => p.tab === PAGES[page].tab ? i : [])  // pages of this tab, wrapping at both ends
+  page = same[(same.indexOf(page) + step + same.length) % same.length]
+  item = step > 0 ? 0 : PAGES[page].items.length - 1
+}
+
+function press(key) {
+  let note
+  if (key === 'info') info = !info
+  else if (key === 'menu') info = false
+  else if (info) note = 'Info screen. Press Menu to go back.'
+  else if (key === 'ArrowUp') move(-1)
+  else if (key === 'ArrowDown') move(1)
+  else if (key === 'ArrowLeft') inTabs = true
+  else if (inTabs) inTabs = false
+  else note = 'Submenus are not included in this demo.'
+  draw(note)
+}
+
+document.querySelector('main').addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !(e.key.startsWith('Arrow') || e.key === 'Enter' && e.target === $('screen'))) return
+  e.preventDefault()
+  press(e.key)
+})
+document.querySelector('.pad').addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.key) })
+$('screen').addEventListener('click', e => {
+  if (info) return press('Enter')
+  const r = $('screen').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 640, y = (e.clientY - r.top) / r.height * 480
+  const tab = Math.floor((y - 52) / 60)
+  if (x < 68 && tab >= 0 && tab < 7) {
+    if (tab === 6) return draw('My Menu is not included in this demo.')
+    openTab(tab); inTabs = false; return draw()
+  }
+  const hit = PAGES[page].items.findIndex(([, x0, y0, x1, y1]) => x >= x0 && x < x1 && y >= y0 && y < y1)
+  if (hit >= 0) { item = hit; inTabs = false; draw() }
+})
+draw()
+$('screen').focus({ preventScroll: true })
+</script>
+</body>
+</html>

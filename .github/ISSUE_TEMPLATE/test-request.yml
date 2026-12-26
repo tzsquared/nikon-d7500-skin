@@ -1,0 +1,48 @@
+name: I want to test on my D7500
+description: Fill this in before flashing anything.
+title: "Test request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Please wait for a reply before you flash anything.
+
+        **Nobody has ever run these files on a camera. It may never turn on again, and no recovery is known.**
+
+        This issue is public: don't post your serial number or email, and don't attach firmware `.bin` files.
+  - type: checkboxes
+    id: risk
+    attributes:
+      label: Please confirm
+      options:
+        - label: The camera is a Nikon D7500 and it belongs to me.
+          required: true
+        - label: I don't need this camera, and I accept that it may never turn on again.
+          required: true
+        - label: I will start with the one-colour test, not the skin.
+          required: true
+        - label: I have the official `D7500_0112.bin` ready, to try going back to stock. I know this may not work.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Firmware version now on the camera
+      description: Setup menu > Firmware version. Write the C and LD numbers.
+      placeholder: "C 1.12, LD ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Camera language
+      options:
+        - English
+        - Italian
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else I should know?
+      description: For example damage, faults, or other firmware you have tried on it.

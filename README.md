@@ -4,6 +4,8 @@
 
 A minimal dark skin for the Nikon D7500 menus and shooting info screen. Same functions and same Nikon limits, different look.
 
+**[Try the menus in your browser](https://tzsquared.github.io/nikon-d7500-skin/)**
+
 ![Photo menu, info screen and setup menu with the skin](images/hero.png)
 
 > [!WARNING]
@@ -11,7 +13,7 @@ A minimal dark skin for the Nikon D7500 menus and shooting info screen. Same fun
 
 ## Wanted: someone with a spare D7500
 
-I need my D7500, so I can't be the first to try this. If you own one you no longer rely on, and you accept that it may never turn on again, [open an issue](../../issues) **before** flashing anything.
+I need my D7500, so I can't be the first to try this. If you own one you no longer rely on, and you accept that it may never turn on again, [fill in the test request](../../issues/new?template=test-request.yml) **before** flashing anything.
 
 The order matters:
 
@@ -72,6 +74,8 @@ mv new-module.bin fw/b1450_112.bin
 node open-camera-firmware.mjs repack fw modified.bin
 python3 skin/diff.py D7500_0112.bin modified.bin patches/my-skin.xor.gz
 ```
+
+`python3 skin/demo.py b1450_112.bin - en`, with the original module, redraws the browser demo in `docs/` (needs Chrome).
 
 The addresses are explained in [docs/FIRMWARE-MAP.md](docs/FIRMWARE-MAP.md).
 
